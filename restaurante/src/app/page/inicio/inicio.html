@@ -1,0 +1,78 @@
+<app-menu [activo]="0"></app-menu>
+
+<div class="portada">
+  <h1>Restaurante</h1>
+  <p>Administra mesas, platillos, clientes y órdenes en un solo lugar.</p>
+  <a class="btn btn-lg btn-warning" routerLink="/orden">I N G R E S A R</a>
+</div>
+
+<div class="container mt-4 mb-4">
+  <h2 class="mb-4">Resumen del dashboard</h2>
+
+  @if (error()) {
+    <div class="alert alert-danger">Ocurrió un error al intentar cargar los indicadores.</div>
+  }
+
+  @if (cargando()) {
+    <div class="text-center text-muted py-4">
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      Cargando indicadores...
+    </div>
+  } @else {
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card text-white bg-primary shadow-sm h-100">
+          <div class="card-body text-center">
+            <h6 class="card-title text-uppercase fw-bold">Mesas</h6>
+            <p class="display-4 fw-bold mb-0">{{ indicadores().mesas }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 bg-success-subtle text-success-emphasis">
+          <div class="card-body text-center">
+            <h6 class="card-title text-uppercase fw-bold">Mesas disponibles</h6>
+            <p class="display-4 fw-bold mb-0">{{ indicadores().mesasDisponibles }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 bg-secondary-subtle">
+          <div class="card-body text-center">
+            <h6 class="card-title text-uppercase fw-bold">Platillos disponibles</h6>
+            <p class="display-4 fw-bold mb-0">{{ indicadores().platillosDisponibles }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 bg-info-subtle text-info-emphasis">
+          <div class="card-body text-center">
+            <h6 class="card-title text-uppercase fw-bold">Clientes</h6>
+            <p class="display-4 fw-bold mb-0">{{ indicadores().clientes }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 bg-warning-subtle text-warning-emphasis">
+          <div class="card-body text-center">
+            <h6 class="card-title text-uppercase fw-bold">Órdenes abiertas</h6>
+            <p class="display-4 fw-bold mb-0">{{ indicadores().ordenesAbiertas }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-white bg-dark shadow-sm h-100">
+          <div class="card-body text-center">
+            <h6 class="card-title text-uppercase fw-bold">Ventas cobradas</h6>
+            <p class="display-4 fw-bold mb-0">${{ indicadores().ventas.toFixed(2) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

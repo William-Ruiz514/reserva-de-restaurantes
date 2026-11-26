@@ -1,0 +1,40 @@
+<form [formGroup]="form()" (ngSubmit)="onSubmit()" (input)="emitirCambio()" (change)="emitirCambio()">
+  @for (field of fields(); track field.key) {
+    <div class="mb-3">
+      <label class="form-label" [for]="field.key">{{ field.label }}</label>
+
+      @if (field.type === 'select') {
+        <select class="form-select" [id]="field.key" [formControlName]="field.key">
+          <option value="">Seleccione una opción</option>
+          @for (opt of field.options; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      } @else {
+        <input
+          class="form-control"
+          [id]="field.key"
+          [type]="field.type || 'text'"
+          [formControlName]="field.key"
+          [placeholder]="field.placeholder || ''"
+        />
+      }
+
+      @if (form().get(field.key)?.invalid && form().get(field.key)?.touched) {
+        <small class="text-danger">{{ mensajeError(field.key) }}</small>
+      }
+    </div>
+  }
+
+  <!-- Contenido extra que la página quiera poner antes del botón (ej. lista de platillos) -->
+  <ng-content />
+
+  <button class="btn btn-success" type="submit" [disabled]="form().invalid || guardando()">
+    @if (guardando()) {
+      <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      Guardando...
+    } @else {
+      Guardar
+    }
+  </button>
+</form>

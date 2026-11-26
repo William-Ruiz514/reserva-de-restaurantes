@@ -1,0 +1,25 @@
+<app-menu [activo]="2"></app-menu>
+
+<div class="container mt-4 mb-4">
+  <h2>Platillos</h2>
+
+  @if (mensaje()) {
+    <div [class]="mensaje()!.tipo">{{ mensaje()!.texto }}</div>
+  }
+
+  @if (lista()) {
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-success" (click)="mostrar()">Nuevo platillo</button>
+    </div>
+    <hr />
+
+    <app-tabla [data]="data()" [columns]="columnas" [cargando]="cargando()"></app-tabla>
+  } @else {
+    <div class="d-flex justify-content-start">
+      <button class="btn btn-primary" (click)="mostrar()">Regresar</button>
+    </div>
+    <hr />
+
+    <app-formulario [fields]="campos" [guardando]="guardando()" (submitForm)="guardar($event)"></app-formulario>
+  }
+</div>

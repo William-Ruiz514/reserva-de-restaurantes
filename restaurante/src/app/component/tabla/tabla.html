@@ -1,0 +1,42 @@
+<div class="table-responsive">
+  <table class="table table-hover table-striped align-middle">
+    <thead class="table-warning">
+      <tr>
+        @for (col of columns(); track col.key) {
+          <th>{{ col.header }}</th>
+        }
+        @if (actionTemplate()) {
+          <th class="text-center">Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (cargando()) {
+        <tr>
+          <td [attr.colspan]="columns().length + (actionTemplate() ? 1 : 0)" class="text-center py-4">
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Cargando...
+          </td>
+        </tr>
+      } @else {
+        @for (row of data(); track $index) {
+          <tr>
+            @for (col of columns(); track col.key) {
+              <td>{{ row[col.key] }}</td>
+            }
+            <!-- Espacio reservado para las acciones personalizadas de cada página -->
+            @if (actionTemplate()) {
+              <td class="text-center">
+                <ng-container *ngTemplateOutlet="actionTemplate()!; context: { $implicit: row }"></ng-container>
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="columns().length + (actionTemplate() ? 1 : 0)">No hay datos para mostrar</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

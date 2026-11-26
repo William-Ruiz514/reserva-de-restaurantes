@@ -1,0 +1,24 @@
+<app-menu [activo]="1"></app-menu>
+
+<div class="container mt-4 mb-4">
+  <h2>Mesas</h2>
+
+  @if (mensaje()) {
+    <div [class]="mensaje()!.tipo">{{ mensaje()!.texto }}</div>
+  }
+
+  <!-- Acciones exclusivas de esta tabla: cambiar el estado de la mesa -->
+  <ng-template #misAcciones let-mesa>
+    <select
+      class="form-select form-select-sm"
+      [value]="mesa.estado"
+      (change)="cambiarEstado(mesa, $any($event.target).value)"
+    >
+      @for (e of estados; track e) {
+        <option [value]="e" [selected]="e === mesa.estado">{{ e }}</option>
+      }
+    </select>
+  </ng-template>
+
+  <app-tabla [data]="data()" [columns]="columnas" [cargando]="cargando()" [actionTemplate]="misAcciones"></app-tabla>
+</div>
